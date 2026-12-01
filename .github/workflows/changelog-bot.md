@@ -39,7 +39,7 @@ runs-on: [self-hosted, noble, amd64]
 runs-on-slim: self-hosted
 
 imports:
-  - canonical/landscape-internal-docs/.github/workflows/shared/changelog-bot-infra.md@8cf8c8c670d8
+  - canonical/landscape-internal-docs/.github/workflows/shared/changelog-bot-infra.md@8cf8c8c670d8f92ae8911b117c8e3599ac5bff85
 
 safe-outputs:
   # The bot only ever touches CHANGELOG.md in this repo; the handler rejects any
