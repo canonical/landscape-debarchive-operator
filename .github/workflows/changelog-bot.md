@@ -33,10 +33,10 @@ permissions:
   pull-requests: read
 
 # The agent and threat-detection jobs need Docker/AWF, so they target the noble
-# amd64 runners; the framework and safe_outputs jobs use the generic
-# self-hosted label. These cannot live in a shared component.
+# amd64 runners; the framework and safe_outputs jobs use the same labels.
+# These cannot live in a shared component.
 runs-on: [self-hosted, noble, amd64]
-runs-on-slim: self-hosted
+runs-on-slim: [self-hosted, noble, amd64]
 
 imports:
   - canonical/landscape-internal-docs/.github/workflows/shared/changelog-bot-infra.md@d627562cfa37544175061045d201f4304154a62e
