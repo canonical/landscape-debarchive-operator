@@ -42,6 +42,12 @@ imports:
   - canonical/landscape-internal-docs/.github/workflows/shared/changelog-bot-infra.md@a747d43b0c2023055043629154abe253e59026e9
 
 safe-outputs:
+  threat-detection:
+    runs-on: [self-hosted, noble, amd64]
+    engine:
+      id: pi
+      model-provider: openai
+      model-catalog: false
   # The bot only ever touches CHANGELOG.md in this repo; the handler rejects any
   # other path outright. (gh-aw allowed-files filters by path only, not diff
   # status, so "prepend a new section, never edit existing entries" stays
