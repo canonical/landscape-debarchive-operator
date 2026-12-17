@@ -64,8 +64,6 @@ safe-outputs:
     # branch still exists.
     recreate-ref: true
     allowed-files: ["CHANGELOG.md"]
-  add-comment:
-    target: "*"
 ---
 # Weekly changelog update
 
