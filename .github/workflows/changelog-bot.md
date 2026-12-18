@@ -20,8 +20,10 @@
 # the changelog PR's allowed-files, and the prompt body.
 
 on:
-  # Fire every Saturday at around 12:00 UTC.
-  schedule: weekly on saturday around 12:00 UTC
+  # Fire every Saturday at 18:20 UTC. The changelog bots are staggered an hour
+  # apart so their shared docs pushes do not race.
+  schedule:
+    - cron: "20 18 * * 6"
   # Allow maintainers to trigger a run on demand.
   workflow_dispatch:
 
@@ -33,15 +35,21 @@ permissions:
   pull-requests: read
 
 # The agent and threat-detection jobs need Docker/AWF, so they target the noble
-# amd64 runners; the framework and safe_outputs jobs use the generic
-# self-hosted label. These cannot live in a shared component.
+# amd64 runners; the framework and safe_outputs jobs use the same labels.
+# These cannot live in a shared component.
 runs-on: [self-hosted, noble, amd64]
-runs-on-slim: self-hosted
+runs-on-slim: [self-hosted, noble, amd64]
 
 imports:
-  - canonical/landscape-internal-docs/.github/workflows/shared/changelog-bot-infra.md@d627562cfa37544175061045d201f4304154a62e
+  - canonical/landscape-internal-docs/.github/workflows/shared/changelog-bot-infra.md@a747d43b0c2023055043629154abe253e59026e9
 
 safe-outputs:
+  threat-detection:
+    runs-on: [self-hosted, noble, amd64]
+    engine:
+      id: pi
+      model-provider: openai
+      model-catalog: false
   # The bot only ever touches CHANGELOG.md in this repo; the handler rejects any
   # other path outright. (gh-aw allowed-files filters by path only, not diff
   # status, so "prepend a new section, never edit existing entries" stays
@@ -58,8 +66,6 @@ safe-outputs:
     # branch still exists.
     recreate-ref: true
     allowed-files: ["CHANGELOG.md"]
-  add-comment:
-    target: "*"
 ---
 # Weekly changelog update
 
